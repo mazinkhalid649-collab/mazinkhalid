@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+  <!-- SEO Meta Tags -->
+  <title>Mazin Muhammed Khalid | Computer Science Student & Technology Developer</title>
+  <meta name="description"
+    content="Personal portfolio of Mazin Muhammed Khalid - Computer Science Student, Technology Developer, and AI/ML Enthusiast based in Pune, India." />
+  <meta name="keywords"
+    content="Mazin Muhammed Khalid, Mazin Khalid, Portfolio, Software Developer, AI Developer, Machine Learning, Python, JavaScript, C++, Pune, ADYPU, NIAT" />
+  <meta name="author" content="Mazin Muhammed Khalid" />
+
+  <!-- OpenGraph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mazin Muhammed Khalid | Computer Science & Technology Developer" />
+  <meta property="og:description"
+    content="Building clean, responsive web systems and intelligent AI solutions. Check out my featured projects and technical stack." />
+  <meta property="og:image" content="assets/images/mazin.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Ambient Radial Glows -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <!-- Brand Logo -->
+        <a href="#home" class="logo" aria-label="Mazin Muhammed Khalid Home">
+          <div class="logo-badge">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 24 70 L 24 30 L 38 52 L 50 34 L 50 70" stroke="#3B82F6" stroke-width="8" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M 58 30 L 58 70 M 76 30 L 58 50 L 78 70" stroke="#10B981" stroke-width="8" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle cx="82" cy="24" r="5" fill="#10B981" />
+            </svg>
+          </div>
+          <div class="logo-text">Mazin<span>.Dev</span></div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Action Items (Theme Switcher & Mobile Menu) -->
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Dark / Light Theme"
+            title="Toggle Theme">
+            <i class="fas fa-moon moon-icon"></i>
+            <i class="fas fa-sun sun-icon"></i>
+          </button>
+          <button class="mobile-toggle-btn" id="mobile-toggle-btn" aria-label="Open Navigation Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <!-- Particle Constellation Backdrop -->
+      <div id="particles-js"></div>
+
+      <div class="container hero-grid">
+        <!-- Hero Left Column: Intro & Calls to Action -->
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Available for AI & Software Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <br />
+            <span class="gradient-text">MAZIN MUHAMMED KHALID</span>
+          </h1>
+
+          <div class="hero-typed-wrapper">
+            <span>&gt; </span>
+            <span class="typed-text"></span>
+          </div>
+
+          <p class="hero-bio">
+            I am a Computer Science student and technology developer dedicated to writing clean, efficient code,
+            building responsive user interfaces, and exploring the future of Artificial Intelligence and Machine
+            Learning. I enjoy transforming ideas into practical software solutions while continuously improving my
+            skills in modern technologies.
+          </p>
+
+          <div class="hero-ctas">
+            <!-- You can replace the href below with your CV file path (e.g. assets/Mazin_Khalid_Resume.pdf) -->
+            <a href="#contact" class="btn btn-primary" id="hero-resume-btn">
+              <i class="fas fa-download"></i> Get In Touch / Resume
+            </a>
+            <a href="#projects" class="btn btn-outline">
+              <i class="fas fa-layer-group"></i> Explore Projects
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <span>Connect:</span>
+            <!-- Update the social links below with your profiles -->
+            <a href="https://github.com/mazinkhalid649-collab" target="_blank" rel="noopener noreferrer"
+              class="social-icon-btn" aria-label="GitHub Profile" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/mazin-khalid-254861231/" target="_blank" rel="noopener noreferrer"
+              class="social-icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:mazinkhalid649@gmail.com" class="social-icon-btn" aria-label="Send Email" title="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: High-Impact Visual Showcase / Terminal Switcher -->
+        <div class="hero-visual">
+          <div class="hero-visual-card tilt-card" id="hero-photo-view">
+            <!-- Floating Highlights -->
+            <div class="floating-badge badge-top">
+              <div class="badge-icon ai">
+                <i class="fas fa-brain"></i>
+              </div>
+              <div class="badge-text">
+                <span>Specialization</span>
+                <strong>AI & ML Development</strong>
+              </div>
+            </div>
+
+            <div class="hero-img-wrapper">
+              <img src="assets/images/mazin.jpg" alt="Mazin Muhammed Khalid - Professional Portrait" />
+            </div>
+
+            <div class="floating-badge badge-bottom">
+              <div class="badge-icon sports">
+                <i class="fas fa-futbol"></i>
+              </div>
+              <div class="badge-text">
+                <span>Athletic Honor</span>
+                <strong>National Athlete</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Terminal CLI Simulator (Switchable) -->
+          <div class="terminal-window" id="hero-terminal-view" style="display: none;">
+            <div class="terminal-header">
+              <div class="terminal-buttons">
+                <span class="terminal-btn-dot close"></span>
+                <span class="terminal-btn-dot minimize"></span>
+                <span class="terminal-btn-dot maximize"></span>
+              </div>
+              <div class="terminal-title">
+                <i class="fas fa-terminal"></i> mazin@developer-workspace: ~
+              </div>
+            </div>
+            <div class="terminal-body" id="terminal-body">
+              <div class="terminal-welcome">
+                Welcome to Mazin Khalid's Interactive AI Terminal [v2.4.0]<br />
+                Type <span style="color: var(--accent); font-weight: 700;">help</span> to inspect available directives
+                or test commands.
+              </div>
+              <div class="terminal-history" id="terminal-history"></div>
+              <div class="terminal-input-row">
+                <span class="terminal-prompt">mazin@dev:~$</span>
+                <input type="text" class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false"
+                  placeholder="Type a command (e.g. help, projects, skills)..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Mode Switcher Buttons -->
+          <div class="hero-view-switch">
+            <button class="view-switch-btn active" data-target="photo">
+              <i class="fas fa-user"></i> Portrait
+            </button>
+            <button class="view-switch-btn" data-target="terminal">
+              <i class="fas fa-terminal"></i> Live CLI
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-user-astronaut"></i> Biography</span>
+          <h2 class="section-title">
+            <span class="code-bracket">&lt;</span>About Me <span class="code-bracket">/&gt;</span>
+          </h2>
+          <p class="section-desc">
+            Bridging foundational computer science principles with high-performance software architecture and practical
+            artificial intelligence.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Styled Photo Presentation -->
+          <div class="about-visual">
+            <div class="about-card-frame tilt-card">
+              <img src="assets/images/mazin.jpg" alt="Mazin Muhammed Khalid" />
+              <div class="about-visual-overlay">
+                <h4>MAZIN MUHAMMED KHALID</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra, India</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Detailed Biography & Academic Training -->
+          <div class="about-content">
+            <h3>Evolving & Building Meaningful Technologies</h3>
+
+            <p class="about-bio-lead">
+              I am currently training at the <strong>NxtWave Institute of Advanced Technologies (NIAT)</strong> in Pune,
+              while pursuing my Bachelor's degree in Computer Science at <strong>Ajeenkya D Y Patil University,
+                Pune</strong>.
+            </p>
+
+            <p class="about-bio-sub">
+              I am highly motivated by emerging technologies, software development, software architecture, and
+              artificial intelligence, with the goal of building impactful products that solve real-world problems. My
+              approach pairs solid data modeling and clean logic with polished, accessible, and high-conversion user
+              interfaces.
+            </p>
+
+            <div class="quote-card">
+              <p>"The true power of technology lies in transforming complex computational logic into seamless, intuitive
+                tools that empower human potential."</p>
+            </div>
+
+            <!-- Personal Details Grid -->
+            <div class="about-details-grid">
+              <div class="about-detail-item">
+                <span class="label">Full Name</span>
+                <span class="value">Mazin Muhammed Khalid</span>
+              </div>
+              <div class="about-detail-item">
+                <span class="label">Date of Birth</span>
+                <span class="value">13 January 2006</span>
+              </div>
+              <div class="about-detail-item">
+                <span class="label">Location</span>
+                <span class="value">Pune, MH, India</span>
+              </div>
+              <div class="about-detail-item">
+                <span class="label">Primary Focus</span>
+                <span class="value">AI/ML & Full-Stack Systems</span>
+              </div>
+            </div>
+
+            <!-- Interests & Domains -->
+            <div class="about-tags-wrapper">
+              <div class="about-tags-title">Core Interests & Domains</div>
+              <div class="interests-tags">
+                <span class="interest-tag"><i class="fas fa-brain"></i> AI & Machine Learning</span>
+                <span class="interest-tag"><i class="fas fa-code"></i> Clean Architecture</span>
+                <span class="interest-tag"><i class="fas fa-database"></i> Database Modeling</span>
+                <span class="interest-tag"><i class="fas fa-futbol"></i> National Football</span>
+                <span class="interest-tag"><i class="fas fa-chart-line"></i> Financial Tech</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-microchip"></i> Capabilities</span>
+          <h2 class="section-title">
+            <span class="code-bracket">&lt;</span>Technical Skills <span class="code-bracket">/&gt;</span>
+          </h2>
+          <p class="section-desc">
+            A comprehensive overview of programming languages, frameworks, runtime environments, and database engines in
+            my toolkit.
+          </p>
+        </div>
+
+        <!-- Skills Category Tabs -->
+        <div class="skills-category-tabs">
+          <button class="skill-tab-btn active" data-category="all">All Disciplines</button>
+          <button class="skill-tab-btn" data-category="programming">Programming</button>
+          <button class="skill-tab-btn" data-category="web">Web Development</button>
+          <button class="skill-tab-btn" data-category="backend">Backend & APIs</button>
+          <button class="skill-tab-btn" data-category="database">Database</button>
+        </div>
+
+        <!-- Skills Cards Grid -->
+        <div class="skills-grid" id="skills-grid">
+          <!-- Skill: Python -->
+          <div class="skill-card tilt-card" data-category="programming">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-python"></i>
+            </div>
+            <h4>Python</h4>
+            <div class="skill-category-badge">Programming / AI & ML</div>
+            <p class="skill-desc">Core algorithmic problem solving, automated scripts, data analysis, and AI/ML model
+              integration.</p>
+          </div>
+
+          <!-- Skill: SQL -->
+          <div class="skill-card tilt-card" data-category="database">
+            <div class="skill-icon-wrapper">
+              <i class="fas fa-database"></i>
+            </div>
+            <h4>SQL</h4>
+            <div class="skill-category-badge">Database Management</div>
+            <p class="skill-desc">Relational schema design, complex query optimization, indexing, data integrity, and
+              normalization.</p>
+          </div>
+
+          <!-- Skill: Node.js -->
+          <div class="skill-card tilt-card" data-category="backend">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-node-js"></i>
+            </div>
+            <h4>Node.js</h4>
+            <div class="skill-category-badge">Backend & Runtime</div>
+            <p class="skill-desc">Asynchronous event-driven backend architectures, microservices, Express server
+              development, and REST APIs.</p>
+          </div>
+
+          <!-- Skill: JavaScript -->
+          <div class="skill-card tilt-card" data-category="web">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-js-square"></i>
+            </div>
+            <h4>JavaScript</h4>
+            <div class="skill-category-badge">Web & Logic</div>
+            <p class="skill-desc">ES6+ syntax, asynchronous programming, interactive DOM manipulation, and dynamic
+              client-side experiences.</p>
+          </div>
+
+          <!-- Skill: C++ -->
+          <div class="skill-card tilt-card" data-category="programming">
+            <div class="skill-icon-wrapper">
+              <i class="fas fa-code"></i>
+            </div>
+            <h4>C++</h4>
+            <div class="skill-category-badge">Systems & Algorithms</div>
+            <p class="skill-desc">Object-oriented programming, memory management, foundational data structures, and
+              optimized computing.</p>
+          </div>
+
+          <!-- Skill: HTML5 -->
+          <div class="skill-card tilt-card" data-category="web">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-html5"></i>
+            </div>
+            <h4>HTML5</h4>
+            <div class="skill-category-badge">Web Development</div>
+            <p class="skill-desc">Semantic document hierarchy, accessibility (a11y) standards, and SEO-optimized web
+              markup.</p>
+          </div>
+
+          <!-- Skill: CSS3 -->
+          <div class="skill-card tilt-card" data-category="web">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-css3-alt"></i>
+            </div>
+            <h4>CSS3</h4>
+            <div class="skill-category-badge">Web & Styling</div>
+            <p class="skill-desc">Modern Flexbox & CSS Grid, custom properties, glassmorphism, keyframe animations, and
+              mobile-first design.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-laptop-code"></i> Portfolio</span>
+          <h2 class="section-title">
+            <span class="code-bracket">&lt;</span>Featured Projects <span class="code-bracket">/&gt;</span>
+          </h2>
+          <p class="section-desc">
+            Production-focused software projects emphasizing intelligent automation, machine learning analytics, and
+            clean architectural design.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="projects-filter-wrapper">
+          <button class="project-filter-btn active" data-filter="all">All Projects</button>
+          <button class="project-filter-btn" data-filter="ai">AI & Machine Learning</button>
+          <button class="project-filter-btn" data-filter="systems">Full-Stack & Systems</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1: Personal AI Finance Advisor -->
+          <div class="project-card tilt-card" data-category="ai systems">
+            <div class="project-image-container">
+              <img src="assets/images/project-finance-ai.jpg" alt="Personal AI Finance Advisor Dashboard"
+                loading="lazy" />
+              <div class="project-badge-overlay">AI Finance</div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-tech-tags">
+                <span class="project-tech-tag">Python</span>
+                <span class="project-tech-tag">AI/ML</span>
+                <span class="project-tech-tag">Node.js</span>
+                <span class="project-tech-tag">Analytics</span>
+              </div>
+
+              <h3 class="project-title">Personal AI Finance Advisor</h3>
+
+              <p class="project-description">
+                An AI-powered finance assistant that helps users analyze spending patterns, automate personalized
+                budgeting, and make data-driven financial decisions with predictive neural models.
+              </p>
+
+              <div class="project-actions">
+                <div class="project-btn-group">
+                  <!-- Replace '#' with your GitHub repository link when ready -->
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="project-link-btn"
+                    title="GitHub Repository">
+                    <i class="fab fa-github"></i> Code
+                  </a>
+                  <!-- Replace '#' with your Live Demo link when ready -->
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="project-link-btn"
+                    title="Live Application Demo">
+                    <i class="fas fa-external-link-alt"></i> Live Demo
+                  </a>
+                </div>
+
+                <a href="#" class="project-case-study-btn open-case-study-btn" data-project="finance-ai">
+                  Case Study <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Trading AI Agent -->
+          <div class="project-card tilt-card" data-category="ai">
+            <div class="project-image-container">
+              <img src="assets/images/project-trading-ai.jpg" alt="Trading AI Agent System Dashboard" loading="lazy" />
+              <div class="project-badge-overlay">Algorithmic AI</div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-tech-tags">
+                <span class="project-tech-tag">Python</span>
+                <span class="project-tech-tag">Machine Learning</span>
+                <span class="project-tech-tag">Time-Series</span>
+                <span class="project-tech-tag">Market APIs</span>
+              </div>
+
+              <h3 class="project-title">Trading AI Agent</h3>
+
+              <p class="project-description">
+                An intelligent AI trading assistant designed to continuously analyze real-time market trends, calculate
+                quantitative momentum indicators, and automate algorithmic trading insights.
+              </p>
+
+              <div class="project-actions">
+                <div class="project-btn-group">
+                  <!-- Replace '#' with your GitHub repository link when ready -->
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="project-link-btn"
+                    title="GitHub Repository">
+                    <i class="fab fa-github"></i> Code
+                  </a>
+                  <!-- Replace '#' with your Live Demo link when ready -->
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="project-link-btn"
+                    title="Live Application Demo">
+                    <i class="fas fa-external-link-alt"></i> Live Demo
+                  </a>
+                </div>
+
+                <a href="#" class="project-case-study-btn open-case-study-btn" data-project="trading-ai">
+                  Case Study <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-trophy"></i> Milestones</span>
+          <h2 class="section-title">
+            <span class="code-bracket">&lt;</span>Key Achievements <span class="code-bracket">/&gt;</span>
+          </h2>
+          <p class="section-desc">
+            Competitive excellence, athletic discipline, and leadership on and off the field.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <div class="achievement-card tilt-card">
+            <div class="achievement-icon-frame">
+              <i class="fas fa-award"></i>
+            </div>
+            <div class="achievement-content">
+              <h3>National Level Football Tournament Player</h3>
+              <div class="achievement-subtitle">
+                <i class="fas fa-shield-alt"></i> Represented Ajeenkya D Y Patil University in National Competitions
+              </div>
+              <p class="achievement-desc">
+                Competed and represented Ajeenkya D Y Patil University across premier national-level collegiate football
+                tournaments. This athletic journey has instilled unyielding discipline, rapid strategic decision-making
+                under high pressure, tactical team coordination, and relentless perseverance — virtues directly
+                translated into building robust software engineering systems.
+              </p>
+              <div class="achievement-tags">
+                <span class="achievement-tag"><i class="fas fa-medal"></i> National Competitor</span>
+                <span class="achievement-tag"><i class="fas fa-users"></i> Team Leadership</span>
+                <span class="achievement-tag"><i class="fas fa-chess-knight"></i> Tactical Strategy</span>
+                <span class="achievement-tag"><i class="fas fa-bolt"></i> High-Pressure Execution</span>
+                <span class="achievement-tag"><i class="fas fa-heartbeat"></i> Peak Discipline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-graduation-cap"></i> Academic Timeline</span>
+          <h2 class="section-title">
+            <span class="code-bracket">&lt;</span>Education & Training <span class="code-bracket">/&gt;</span>
+          </h2>
+          <p class="section-desc">
+            Academic foundations in computer science combined with rigorous professional software engineering and AI
+            training.
+          </p>
+        </div>
+
+        <div class="timeline-container">
+          <!-- Education 1: ADYPU -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card glass-card tilt-card">
+              <span class="timeline-badge"><i class="fas fa-university"></i> Undergraduate Degree</span>
+              <h3 class="timeline-title">Bachelor's Degree in Computer Science</h3>
+              <div class="timeline-institution">Ajeenkya D Y Patil University, Pune</div>
+              <p class="timeline-desc">
+                Engaged in foundational and applied computer science coursework, including Data Structures & Algorithms,
+                Object-Oriented Software Design, Database Systems, Computer Networks, and Artificial Intelligence
+                foundations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Education 2: NIAT NxtWave -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card glass-card tilt-card">
+              <span class="timeline-badge"><i class="fas fa-rocket"></i> Advanced Industry Training</span>
+              <h3 class="timeline-title">Advanced Technical Training in Software Development & AI</h3>
+              <div class="timeline-institution">NxtWave Institute of Advanced Technologies (NIAT), Pune</div>
+              <p class="timeline-desc">
+                Immersive, industry-driven specialization in modern full-stack software architecture, backend API
+                engineering, scalable database schemas, and state-of-the-art applied Machine Learning and AI models.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-paper-plane"></i> Get In Touch</span>
+          <h2 class="section-title">
+            <span class="code-bracket">&lt;</span>Let's Collaborate <span class="code-bracket">/&gt;</span>
+          </h2>
+          <p class="section-desc">
+            Interested in discussing AI engineering, collaborating on high-impact projects, or exploring
+            internship/career opportunities? Drop me a line!
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Contact Details Cards -->
+          <div class="contact-info-panel">
+            <h3>Communication Channels</h3>
+            <p>
+              Feel free to reach out directly through any of the channels below. I respond promptly to project
+              inquiries, tech discussions, and opportunities.
+            </p>
+
+            <div class="contact-cards-list">
+              <!-- Phone -->
+              <div class="contact-card-item">
+                <div class="contact-icon-box">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="contact-meta">
+                  <span>Phone / WhatsApp</span>
+                  <a href="tel:+919892573217">+91 9892573217</a>
+                </div>
+                <button class="copy-btn" data-copy="+919892573217" title="Copy Phone Number">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+
+              <!-- Email -->
+              <div class="contact-card-item">
+                <div class="contact-icon-box">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-meta">
+                  <span>Email Address</span>
+                  <a href="mailto:mazinkhalid649@gmail.com">mazinkhalid649@gmail.com</a>
+                </div>
+                <button class="copy-btn" data-copy="mazinkhalid649@gmail.com" title="Copy Email">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+
+              <!-- Location -->
+              <div class="contact-card-item">
+                <div class="contact-icon-box">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-meta">
+                  <span>Location</span>
+                  <p>Pune, Maharashtra, India</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Media Handles -->
+            <div class="hero-socials" style="margin-top: 10px;">
+              <span>Profiles:</span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
+                aria-label="GitHub Profile" title="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
+                aria-label="LinkedIn Profile" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Contact Form with Auto-Draft Persistence -->
+          <div class="contact-form-panel">
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="form-name" class="form-label">Your Name</label>
+                <input type="text" id="form-name" name="name" class="form-control" placeholder="e.g. Alex Smith"
+                  required autocomplete="name" />
+              </div>
+
+              <div class="form-group">
+                <label for="form-email" class="form-label">Your Email</label>
+                <input type="email" id="form-email" name="email" class="form-control"
+                  placeholder="e.g. alex@example.com" required autocomplete="email" />
+              </div>
+
+              <div class="form-group">
+                <label for="form-message" class="form-label">Your Message</label>
+                <textarea id="form-message" name="message" class="form-control" rows="5"
+                  placeholder="Hi Mazin, I'd like to talk about..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-logo">
+        <span class="gradient-text">MAZIN MUHAMMED KHALID</span>
+      </div>
+      <p class="footer-desc">
+        Computer Science Student & Technology Developer at ADYPU & NxtWave NIAT, Pune. Building the future with AI and
+        robust software architecture.
+      </p>
+
+      <div class="footer-socials">
+        <a href="https://github.com/mazinkhalid649-collab" target="_blank" rel="noopener noreferrer"
+          class="social-icon-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/mazin-khalid-254861231/" target="_blank" rel="noopener noreferrer"
+          class="social-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:mazinkhalid649@gmail.com" class="social-icon-btn" aria-label="Email"><i
+            class="fas fa-envelope"></i></a>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Mazin Muhammed Khalid. All rights reserved.</div>
+        <div>Engineered with precision in HTML5, CSS3 & JavaScript.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Alert -->
+  <div class="toast-container">
+    <div class="toast" id="contact-toast">
+      <i class="fas fa-check-circle toast-icon"></i>
+      <div class="toast-content">
+        <div class="toast-title">Message Sent Successfully!</div>
+        <div class="toast-message">Thank you for reaching out. I'll get back to you promptly!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal" id="case-study-modal" aria-hidden="true" role="dialog">
+    <div class="modal-backdrop" id="modal-overlay"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Project Case Study</h3>
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Case Study">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img src="" id="modal-project-img" alt="Project Preview" class="modal-project-img" />
+        <div class="modal-text-content" id="modal-body-content"></div>
+      </div>
+      <div class="modal-footer">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="modal-github-btn">
+          <i class="fab fa-github"></i> GitHub Repo
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="modal-demo-btn">
+          <i class="fas fa-external-link-alt"></i> Live Demo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top Floating Button -->
+  <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- External Libraries (Typed.js, Particles.js, VanillaTilt, ScrollReveal) -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <!-- Main Logic Script -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
