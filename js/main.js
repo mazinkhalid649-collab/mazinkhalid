@@ -161,13 +161,39 @@ function initHeroSwitcher() {
           photoView.style.display = 'none';
           terminalView.style.display = 'flex';
           const termInput = document.getElementById('terminal-input');
-          if (termInput) termInput.focus();
+          if (termInput) {
+            setTimeout(() => termInput.focus(), 60);
+          }
         } else {
           terminalView.style.display = 'none';
-          photoView.style.display = 'block';
+          photoView.style.display = '';
         }
       });
     });
+
+    // Window controls for terminal
+    const closeBtn = terminalView.querySelector('.terminal-btn-dot.close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        const photoBtn = document.querySelector('.view-switch-btn[data-target="photo"]');
+        if (photoBtn) photoBtn.click();
+      });
+    }
+
+    const minBtn = terminalView.querySelector('.terminal-btn-dot.minimize');
+    if (minBtn) {
+      minBtn.addEventListener('click', () => {
+        const history = document.getElementById('terminal-history');
+        if (history) history.innerHTML = '';
+      });
+    }
+
+    const maxBtn = terminalView.querySelector('.terminal-btn-dot.maximize');
+    if (maxBtn) {
+      maxBtn.addEventListener('click', () => {
+        terminalView.classList.toggle('maximized');
+      });
+    }
   }
 }
 
@@ -175,29 +201,78 @@ function initHeroSwitcher() {
    6. INTERACTIVE AI DEVELOPER TERMINAL CLI
    ========================================================================== */
 function initTerminal() {
-  const terminalWindow = document.getElementById('terminal-window');
+  const terminalWindow = document.getElementById('hero-terminal-view') || document.getElementById('terminal-window');
   const terminalBody = document.getElementById('terminal-body');
   const terminalHistory = document.getElementById('terminal-history');
   const terminalInput = document.getElementById('terminal-input');
 
-  if (!terminalWindow || !terminalInput) return;
+  if (!terminalWindow || !terminalInput || !terminalHistory) return;
 
-  terminalWindow.addEventListener('click', () => {
-    terminalInput.focus();
+  // Command history buffer for ArrowUp/ArrowDown navigation
+  const cmdHistory = [];
+  let historyIdx = -1;
+
+  // Click anywhere in terminal window to focus input (and handle clickable directives)
+  terminalWindow.addEventListener('click', (e) => {
+    const clickable = e.target.closest('.term-clickable');
+    if (clickable) {
+      const cmd = clickable.getAttribute('data-cmd');
+      if (cmd) {
+        terminalInput.value = '';
+        handleTerminalCommand(cmd);
+        terminalInput.focus();
+        return;
+      }
+    }
+    if (e.target.tagName !== 'A' && !e.target.classList.contains('terminal-btn-dot')) {
+      terminalInput.focus();
+    }
   });
 
+  // Handle keyboard inputs
   terminalInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       const command = terminalInput.value.trim();
       terminalInput.value = '';
+      historyIdx = -1;
       if (command) {
+        cmdHistory.unshift(command);
         handleTerminalCommand(command);
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (cmdHistory.length && historyIdx < cmdHistory.length - 1) {
+        historyIdx++;
+        terminalInput.value = cmdHistory[historyIdx];
+      }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyIdx > 0) {
+        historyIdx--;
+        terminalInput.value = cmdHistory[historyIdx];
+      } else if (historyIdx === 0) {
+        historyIdx = -1;
+        terminalInput.value = '';
+      }
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      const current = terminalInput.value.toLowerCase().trim();
+      if (current) {
+        const available = [
+          'help', 'about', 'skills', 'projects', 'achievements',
+          'football', 'education', 'contact', 'socials', 'theme',
+          'clear', 'date', 'whoami', 'ls', 'exit', 'github', 'linkedin'
+        ];
+        const match = available.find(c => c.startsWith(current));
+        if (match) {
+          terminalInput.value = match;
+        }
       }
     }
   });
 
   function handleTerminalCommand(cmd) {
-    // Append input line
+    // Append user input line to history
     const userLine = document.createElement('div');
     userLine.className = 'terminal-line';
     userLine.innerHTML = `<span class="terminal-prompt">mazin@dev:~$</span> <span class="terminal-user-cmd">${escapeHtml(cmd)}</span>`;
@@ -206,97 +281,117 @@ function initTerminal() {
     const parsed = cmd.toLowerCase().trim();
     let response = '';
 
-    switch (parsed) {
-      case 'help':
-        response = `
-<div style="color: #60a5fa; font-weight: 700; margin-bottom: 4px;">⚡ AVAILABLE DIRECTIVES:</div>
-  • <span style="color: #34d399;">about</span>        - Background, training & university
-  • <span style="color: #34d399;">skills</span>       - Languages, backend, web & databases
-  • <span style="color: #34d399;">projects</span>     - Personal AI Finance Advisor, Trading AI Agent
-  • <span style="color: #34d399;">achievements</span> - National level football tournament career
-  • <span style="color: #34d399;">education</span>    - ADYPU & NIAT academic timeline
-  • <span style="color: #34d399;">contact</span>      - Phone, email, location & social links
-  • <span style="color: #34d399;">theme</span>        - Toggle between dark & light modes
-  • <span style="color: #34d399;">clear</span>        - Flush terminal screen buffer
-        `;
-        break;
+    // Handle interactive terminal commands
+    if (parsed === 'exit' || parsed === 'quit' || parsed === 'close') {
+      const photoBtn = document.querySelector('.view-switch-btn[data-target="photo"]');
+      if (photoBtn) photoBtn.click();
+      return;
+    }
 
-      case 'about':
-        response = `
+    if (parsed === 'clear' || parsed === 'cls') {
+      terminalHistory.innerHTML = '';
+      return;
+    }
+
+    if (parsed === 'theme') {
+      const html = document.documentElement;
+      const nextTheme = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('mazin-portfolio-theme', nextTheme);
+      response = `Theme toggled to <span style="color: #34d399; font-weight: 700;">${nextTheme.toUpperCase()}</span> mode.`;
+    } else if (parsed === 'help') {
+      response = `
+<div style="color: #60a5fa; font-weight: 700; margin-bottom: 6px;">⚡ AVAILABLE COMMANDS (Click or type to run):</div>
+  • <span class="term-clickable" data-cmd="about">about</span>        - Background, training & university
+  • <span class="term-clickable" data-cmd="skills">skills</span>       - Languages, backend, web & databases
+  • <span class="term-clickable" data-cmd="projects">projects</span>     - Personal AI Finance Advisor, Trading AI Agent
+  • <span class="term-clickable" data-cmd="achievements">achievements</span> - National level football tournament career
+  • <span class="term-clickable" data-cmd="education">education</span>    - ADYPU & NIAT academic timeline
+  • <span class="term-clickable" data-cmd="contact">contact</span>      - Direct contact, phone, email & location
+  • <span class="term-clickable" data-cmd="socials">socials</span>      - GitHub & LinkedIn online profile links
+  • <span class="term-clickable" data-cmd="theme">theme</span>        - Toggle between dark & light modes
+  • <span class="term-clickable" data-cmd="clear">clear</span>        - Flush terminal screen buffer
+  • <span class="term-clickable" data-cmd="exit">exit</span>         - Switch back to portrait view
+      `;
+    } else if (parsed === 'about' || parsed === 'bio') {
+      response = `
 <span style="color: #60a5fa; font-weight: 700;">MAZIN MUHAMMED KHALID</span>
 Computer Science Student & Technology Developer based in Pune, India.
 Pursuing Bachelor's degree at Ajeenkya D Y Patil University & advanced training at NxtWave Institute of Advanced Technologies (NIAT). Dedicated to clean code, responsive user interfaces, and applied AI/ML architectures.
-        `;
-        break;
-
-      case 'skills':
-        response = `
+      `;
+    } else if (parsed === 'skills' || parsed === 'skill') {
+      response = `
 <div style="color: #60a5fa; font-weight: 700;">TECHNICAL INVENTORY:</div>
-  [Programming] : Python, C++, JavaScript
-  [Web & UI]    : HTML5, CSS3, Modern Responsive Layouts
-  [Backend/APIs]: Node.js, Express, REST Architecture
-  [Databases]   : SQL Relational Databases, Schema Modeling
-        `;
-        break;
-
-      case 'projects':
-        response = `
+  [Languages]   : Python, C++, JavaScript (ES6+)
+  [Frontend]    : HTML5, Modern CSS3, Responsive Design
+  [Backend/APIs]: Node.js, Express, RESTful APIs
+  [Databases]   : SQL, Relational Schema Modeling
+      `;
+    } else if (parsed === 'projects' || parsed === 'project' || parsed === 'proj') {
+      response = `
 <div style="color: #60a5fa; font-weight: 700;">FEATURED PROJECTS:</div>
-  1. <span style="color: #34d399;">Personal AI Finance Advisor</span>
+  1. <span style="color: #34d399; font-weight: 600;">Personal AI Finance Advisor</span>
      AI-driven financial management platform for smart budgeting, spending analysis, and predictions.
-  2. <span style="color: #34d399;">Trading AI Agent</span>
+  2. <span style="color: #34d399; font-weight: 600;">Trading AI Agent</span>
      Intelligent market trend analysis bot with automated insights and ML time-series signals.
-(Scroll down to the Projects section to explore interactive previews!)
-        `;
-        break;
-
-      case 'achievements':
-      case 'football':
-        response = `
+<span style="color: #94a3b8; font-size: 0.82rem;">(Explore interactive case studies in the Projects section!)</span>
+      `;
+    } else if (parsed === 'achievements' || parsed === 'football' || parsed === 'sports') {
+      response = `
 <span style="color: #f59e0b; font-weight: 700;">🏆 NATIONAL LEVEL FOOTBALL TOURNAMENT PLAYER</span>
 Represented Ajeenkya D Y Patil University in national-level football competitions.
-High-level teamwork, athletic endurance, strategic thinking, and high-pressure performance mindset.
-        `;
-        break;
-
-      case 'education':
-        response = `
+Demonstrated discipline, high-pressure execution, endurance, and elite teamwork.
+      `;
+    } else if (parsed === 'education' || parsed === 'edu') {
+      response = `
 <div style="color: #60a5fa; font-weight: 700;">ACADEMIC TIMELINE:</div>
   • <span style="color: #34d399;">Ajeenkya D Y Patil University, Pune</span>: Bachelor's Degree in Computer Science
   • <span style="color: #34d399;">NxtWave Institute of Advanced Technologies (NIAT)</span>: Advanced Technical Training in Software Development & AI
-        `;
-        break;
-
-      case 'contact':
-        response = `
+      `;
+    } else if (parsed === 'contact') {
+      response = `
 <div style="color: #60a5fa; font-weight: 700;">DIRECT COMMUNICATION:</div>
   • Phone   : +91 9892573217
   • Email   : <a href="mailto:mazinkhalid649@gmail.com" style="color: #60a5fa; text-decoration: underline;">mazinkhalid649@gmail.com</a>
   • Location: Pune, Maharashtra, India
-  • LinkedIn: <a href="https://linkedin.com" target="_blank" style="color: #60a5fa; text-decoration: underline;">linkedin.com/in/mazinkhalid</a>
-  • GitHub  : <a href="https://github.com" target="_blank" style="color: #60a5fa; text-decoration: underline;">github.com/mazinkhalid</a>
-        `;
-        break;
-
-      case 'theme':
-        const html = document.documentElement;
-        const nextTheme = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        html.setAttribute('data-theme', nextTheme);
-        localStorage.setItem('mazin-portfolio-theme', nextTheme);
-        response = `Theme toggled to <span style="color: #34d399; font-weight: 700;">${nextTheme.toUpperCase()}</span> mode.`;
-        break;
-
-      case 'clear':
-        terminalHistory.innerHTML = '';
-        return;
-
-      case 'date':
-      case 'time':
-        response = `Current System Time: ${new Date().toLocaleString()}`;
-        break;
-
-      default:
-        response = `Command not recognized: '<span style="color: #ef4444;">${escapeHtml(cmd)}</span>'. Type '<span style="color: #60a5fa;">help</span>' to inspect active instructions.`;
+  • Socials : Type <span class="term-clickable" data-cmd="socials">socials</span> for online profiles
+      `;
+    } else if (parsed === 'socials' || parsed === 'social') {
+      response = `
+<div style="color: #60a5fa; font-weight: 700;">ONLINE PROFILES:</div>
+  • GitHub  : <a href="https://github.com/mazinkhalid649-collab" target="_blank" rel="noopener noreferrer" style="color: #34d399; text-decoration: underline;">github.com/mazinkhalid649-collab</a>
+  • LinkedIn: <a href="https://www.linkedin.com/in/mazin-khalid-254861231/" target="_blank" rel="noopener noreferrer" style="color: #34d399; text-decoration: underline;">linkedin.com/in/mazin-khalid-254861231</a>
+      `;
+    } else if (parsed === 'github') {
+      window.open('https://github.com/mazinkhalid649-collab', '_blank');
+      response = `Opening GitHub profile: <a href="https://github.com/mazinkhalid649-collab" target="_blank" style="color: #34d399;">github.com/mazinkhalid649-collab</a>`;
+    } else if (parsed === 'linkedin') {
+      window.open('https://www.linkedin.com/in/mazin-khalid-254861231/', '_blank');
+      response = `Opening LinkedIn profile: <a href="https://www.linkedin.com/in/mazin-khalid-254861231/" target="_blank" style="color: #34d399;">linkedin.com/in/mazin-khalid</a>`;
+    } else if (parsed === 'whoami') {
+      response = `<span style="color: #34d399;">guest@developer-workspace</span> (Visitor on Mazin's Portfolio)`;
+    } else if (parsed === 'ls' || parsed === 'dir') {
+      response = `
+<span style="color: #34d399;">about.md</span>   <span style="color: #60a5fa;">skills.json</span>   <span style="color: #f59e0b;">projects/</span>   <span style="color: #34d399;">achievements.txt</span>   <span style="color: #a78bfa;">education.log</span>   <span style="color: #34d399;">contact.sh</span>
+      `;
+    } else if (parsed.startsWith('cat ')) {
+      const file = parsed.replace('cat ', '').trim();
+      if (file.includes('about')) handleTerminalCommand('about');
+      else if (file.includes('skill')) handleTerminalCommand('skills');
+      else if (file.includes('project')) handleTerminalCommand('projects');
+      else if (file.includes('achieve') || file.includes('football')) handleTerminalCommand('achievements');
+      else if (file.includes('edu')) handleTerminalCommand('education');
+      else if (file.includes('contact')) handleTerminalCommand('contact');
+      else {
+        response = `cat: ${escapeHtml(file)}: No such file or directory`;
+      }
+      if (!response) return;
+    } else if (parsed === 'date' || parsed === 'time') {
+      response = `Current System Time: ${new Date().toLocaleString()}`;
+    } else if (parsed === 'sudo' || parsed.startsWith('sudo ')) {
+      response = `<span style="color: #ef4444;">Permission denied:</span> User 'guest' is not in the sudoers file. This incident will be reported to Mazin 😄`;
+    } else {
+      response = `Command not recognized: '<span style="color: #ef4444;">${escapeHtml(cmd)}</span>'. Type '<span class="term-clickable" data-cmd="help">help</span>' for available commands.`;
     }
 
     const outputLine = document.createElement('div');
@@ -304,6 +399,7 @@ High-level teamwork, athletic endurance, strategic thinking, and high-pressure p
     outputLine.innerHTML = response;
     terminalHistory.appendChild(outputLine);
 
+    // Auto-scroll to latest output
     terminalBody.scrollTop = terminalBody.scrollHeight;
   }
 
@@ -543,7 +639,7 @@ function initCaseStudyModal() {
         modalImg.src = data.image;
         modalImg.alt = data.title;
         modalBody.innerHTML = data.body;
-        
+
         if (modalGithub) modalGithub.href = data.github;
         if (modalDemo) modalDemo.href = data.demo;
 
@@ -600,33 +696,91 @@ function initContactForm() {
     if (inp) inp.addEventListener('input', saveDraft);
   });
 
-  // Handle submit
-  form.addEventListener('submit', (e) => {
+  // Helper to show styled toast notifications
+  const showToast = (title, message, isError = false) => {
+    if (!toast) return;
+    const titleEl = toast.querySelector('.toast-title');
+    const msgEl = toast.querySelector('.toast-message');
+    const iconEl = toast.querySelector('.toast-icon');
+
+    if (titleEl) titleEl.textContent = title;
+    if (msgEl) msgEl.textContent = message;
+    if (iconEl) {
+      iconEl.className = isError
+        ? 'fas fa-exclamation-circle toast-icon'
+        : 'fas fa-check-circle toast-icon';
+    }
+
+    if (isError) {
+      toast.classList.add('toast-error');
+    } else {
+      toast.classList.remove('toast-error');
+    }
+
+    toast.classList.add('show');
+    clearTimeout(toast.hideTimeout);
+    toast.hideTimeout = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 5000);
+  };
+
+  // Handle submit with Web3Forms API
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
 
+    // Check if access_key is still the placeholder
+    const accessKeyInput = form.querySelector('input[name="access_key"]');
+    if (!accessKeyInput || accessKeyInput.value === 'YOUR_ACCESS_KEY_HERE' || !accessKeyInput.value.trim()) {
+      showToast(
+        'Access Key Required',
+        'Please replace YOUR_ACCESS_KEY_HERE with your key from web3forms.com in index.html.',
+        true
+      );
+      return;
+    }
+
     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     submitBtn.disabled = true;
 
-    // Simulate reliable submission
-    setTimeout(() => {
-      // Clear form & draft
-      form.reset();
-      localStorage.removeItem('mazin-contact-draft');
+    try {
+      const formData = new FormData(form);
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
 
+      const result = await response.json();
+
+      if (response.status === 200 && result.success) {
+        // Clear form & draft
+        form.reset();
+        localStorage.removeItem('mazin-contact-draft');
+
+        showToast(
+          'Message Sent Successfully!',
+          "Thank you for reaching out. I'll get back to you promptly!",
+          false
+        );
+      } else {
+        showToast(
+          'Submission Failed',
+          result.message || 'Something went wrong. Please try again.',
+          true
+        );
+      }
+    } catch (error) {
+      showToast(
+        'Network Error',
+        'Could not reach the server. Please check your internet connection.',
+        true
+      );
+    } finally {
       submitBtn.innerHTML = originalText;
       submitBtn.disabled = false;
-
-      // Show toast
-      if (toast) {
-        toast.classList.add('show');
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 4500);
-      }
-    }, 900);
+    }
   });
 }
 

@@ -171,9 +171,9 @@
           <div class="terminal-window" id="hero-terminal-view" style="display: none;">
             <div class="terminal-header">
               <div class="terminal-buttons">
-                <span class="terminal-btn-dot close"></span>
-                <span class="terminal-btn-dot minimize"></span>
-                <span class="terminal-btn-dot maximize"></span>
+                <span class="terminal-btn-dot close" title="Exit CLI (switch to portrait)"></span>
+                <span class="terminal-btn-dot minimize" title="Clear terminal screen"></span>
+                <span class="terminal-btn-dot maximize" title="Toggle window height"></span>
               </div>
               <div class="terminal-title">
                 <i class="fas fa-terminal"></i> mazin@developer-workspace: ~
@@ -182,8 +182,10 @@
             <div class="terminal-body" id="terminal-body">
               <div class="terminal-welcome">
                 Welcome to Mazin Khalid's Interactive AI Terminal [v2.4.0]<br />
-                Type <span style="color: var(--accent); font-weight: 700;">help</span> to inspect available directives
-                or test commands.
+                Type <span class="term-clickable" data-cmd="help">help</span> to inspect available directives
+                or try <span class="term-clickable" data-cmd="skills">skills</span>,
+                <span class="term-clickable" data-cmd="projects">projects</span>,
+                <span class="term-clickable" data-cmd="about">about</span>.
               </div>
               <div class="terminal-history" id="terminal-history"></div>
               <div class="terminal-input-row">
@@ -662,23 +664,19 @@
               </div>
             </div>
 
-            <!-- Social Media Handles -->
-            <div class="hero-socials" style="margin-top: 10px;">
-              <span>Profiles:</span>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
-                aria-label="GitHub Profile" title="GitHub">
-                <i class="fab fa-github"></i>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
-                aria-label="LinkedIn Profile" title="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-            </div>
           </div>
 
           <!-- Right: Interactive Contact Form with Auto-Draft Persistence -->
           <div class="contact-form-panel">
-            <form id="contact-form">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+              <!-- Web3Forms Access Key: Replace with your actual key from https://web3forms.com -->
+              <input type="hidden" name="access_key" value="15fa455e-0418-4688-bbce-96a6fb3e29bf" />
+              <!-- Web3Forms Configurations -->
+              <input type="hidden" name="subject" value="New Portfolio Contact Message from Mazin's Website" />
+              <input type="hidden" name="from_name" value="Portfolio Contact Form" />
+              <!-- Web3Forms Honeypot Anti-Spam (Hidden from legitimate users) -->
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
               <div class="form-group">
                 <label for="form-name" class="form-label">Your Name</label>
                 <input type="text" id="form-name" name="name" class="form-control" placeholder="e.g. Alex Smith"
